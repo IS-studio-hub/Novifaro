@@ -1884,7 +1884,16 @@
         video.setAttribute('playsinline', '');
         video.setAttribute('muted', '');
         video.preload = 'metadata';
-        video.dataset.src = item.getAttribute('data-video');
+        // lighter 640x360 mobile encode (falls back to the original file if missing)
+        const full = item.getAttribute('data-video');
+        video.dataset.src = full.replace(/^Video\//, 'Video/mobile/');
+        video.dataset.fallback = full;
+        video.addEventListener('error', () => {
+          if (video.dataset.fallback && !video.dataset.usedFallback) {
+            video.dataset.usedFallback = '1';
+            video.src = video.dataset.fallback + '#t=0.1';
+          }
+        });
         video.setAttribute('aria-hidden', 'true');
         a.appendChild(video);
 
