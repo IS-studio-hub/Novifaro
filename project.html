@@ -1830,6 +1830,22 @@
         width: 100%;
         box-sizing: border-box;
       }
+
+      /* tighten the gap between the video and the text on phones */
+      body.project-page--live .examples__grid:has(.examples__left--embed) {
+        gap: 0;
+      }
+      body.project-page--live .examples__hero,
+      body.project-page--live .examples__live-site,
+      body.project-page--live .examples__hero-grid,
+      body.project-page--live .examples__hero-video {
+        min-height: 0;
+        height: auto;
+        aspect-ratio: auto;
+      }
+      body.project-page--live .examples__right-content {
+        padding-top: 0.75rem;
+      }
     }
 
     @media (max-height: 700px) and (min-width: 901px) {
