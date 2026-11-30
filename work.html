@@ -666,6 +666,87 @@
     body.page-loading {
       overflow: hidden;
     }
+
+    /* ---------- Mobile: vertical stacked card carousel ---------- */
+    .mstack { display: none; }
+
+    @media (max-width: 767px) {
+      /* old horizontal carousel + arrows are replaced on mobile */
+      .center { display: none !important; }
+
+      .mstack {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        overflow: hidden;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .mcard {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(calc(100vw - 24px), 440px);
+        aspect-ratio: 16 / 9;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #7d2414;
+        color: #fff;
+        text-decoration: none;
+        will-change: transform, opacity;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, .22);
+        outline-offset: 4px;
+        -webkit-touch-callout: none;
+      }
+
+      .mcard video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        pointer-events: none;
+      }
+
+      .mcard::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0) 55%, rgba(0,0,0,.62) 100%);
+        pointer-events: none;
+      }
+
+      .mcard__num,
+      .mcard__name {
+        position: absolute;
+        left: 16px;
+        z-index: 1;
+        text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
+      }
+      .mcard__num {
+        top: 13px;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: .1em;
+      }
+      .mcard__name {
+        bottom: 13px;
+        right: 16px;
+        font-size: clamp(19px, 5.6vw, 26px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
   </style>
   <link rel="stylesheet" href="css/mobile-nav.css">
   <link rel="stylesheet" href="css/a11y.css">
@@ -691,7 +772,7 @@
               <a href="project.html?project=01" class="project-link">
                 <div class="project-number">01</div>
                 <div class="project-inline-preview" aria-hidden="true">
-                  <video muted playsinline loop preload="metadata" src="Video/gatorade.mp4"></video>
+                  <video muted playsinline loop preload="none" src="Video/gatorade.mp4"></video>
                 </div>
                 <div class="project-name">GATORADE</div>
               </a>
@@ -700,7 +781,7 @@
               <a href="project.html?project=02" class="project-link">
                 <div class="project-number">02</div>
                 <div class="project-inline-preview" aria-hidden="true">
-                  <video muted playsinline loop preload="metadata" src="Video/magicspoon.mp4"></video>
+                  <video muted playsinline loop preload="none" src="Video/magicspoon.mp4"></video>
                 </div>
                 <div class="project-name">MAGIC SPOON</div>
               </a>
@@ -709,7 +790,7 @@
               <a href="project.html?project=03" class="project-link">
                 <div class="project-number">03</div>
                 <div class="project-inline-preview" aria-hidden="true">
-                  <video muted playsinline loop preload="metadata" src="Video/ozint.mp4"></video>
+                  <video muted playsinline loop preload="none" src="Video/ozint.mp4"></video>
                 </div>
                 <div class="project-name">OZINT SECURITY</div>
               </a>
@@ -718,7 +799,7 @@
               <a href="project.html?project=04" class="project-link">
                 <div class="project-number">04</div>
                 <div class="project-inline-preview" aria-hidden="true">
-                  <video muted playsinline loop preload="metadata" src="Video/superlocal.mp4"></video>
+                  <video muted playsinline loop preload="none" src="Video/superlocal.mp4"></video>
                 </div>
                 <div class="project-name">SUPERLOCAL</div>
               </a>
@@ -727,7 +808,7 @@
               <a href="project.html?project=05" class="project-link">
                 <div class="project-number">05</div>
                 <div class="project-inline-preview" aria-hidden="true">
-                  <video muted playsinline loop preload="metadata" src="Video/dahari.mp4"></video>
+                  <video muted playsinline loop preload="none" src="Video/dahari.mp4"></video>
                 </div>
                 <div class="project-name">DAHARI</div>
               </a>
@@ -736,7 +817,7 @@
               <a href="project.html?project=06" class="project-link">
                 <div class="project-number">06</div>
                 <div class="project-inline-preview" aria-hidden="true">
-                  <video muted playsinline loop preload="metadata" src="Video/lonelyghost.mp4"></video>
+                  <video muted playsinline loop preload="none" src="Video/lonelyghost.mp4"></video>
                 </div>
                 <div class="project-name">LONELY GHOST</div>
               </a>
@@ -745,7 +826,7 @@
               <a href="project.html?project=07" class="project-link">
                 <div class="project-number">07</div>
                 <div class="project-inline-preview" aria-hidden="true">
-                  <video muted playsinline loop preload="metadata" src="Video/blairandjack.mp4"></video>
+                  <video muted playsinline loop preload="none" src="Video/blairandjack.mp4"></video>
                 </div>
                 <div class="project-name">BLAIR&amp;JACK</div>
               </a>
@@ -754,7 +835,7 @@
               <a href="project.html?project=08" class="project-link">
                 <div class="project-number">08</div>
                 <div class="project-inline-preview" aria-hidden="true">
-                  <video muted playsinline loop preload="metadata" src="Video/sewersquad.mp4"></video>
+                  <video muted playsinline loop preload="none" src="Video/sewersquad.mp4"></video>
                 </div>
                 <div class="project-name">SEWER SQUAD</div>
               </a>
@@ -763,7 +844,7 @@
               <a href="project.html?project=09" class="project-link">
                 <div class="project-number">09</div>
                 <div class="project-inline-preview" aria-hidden="true">
-                  <video muted playsinline loop preload="metadata" src="Video/telaviv.mp4"></video>
+                  <video muted playsinline loop preload="none" src="Video/telaviv.mp4"></video>
                 </div>
                 <div class="project-name">TEL AVIV</div>
               </a>
@@ -772,7 +853,7 @@
               <a href="project.html?project=10" class="project-link">
                 <div class="project-number">10</div>
                 <div class="project-inline-preview" aria-hidden="true">
-                  <video muted playsinline loop preload="metadata" src="Video/dooogs.mp4"></video>
+                  <video muted playsinline loop preload="none" src="Video/dooogs.mp4"></video>
                 </div>
                 <div class="project-name">DOOOGS</div>
               </a>
@@ -781,7 +862,7 @@
               <a href="project.html?project=11" class="project-link">
                 <div class="project-number">11</div>
                 <div class="project-inline-preview" aria-hidden="true">
-                  <video muted playsinline loop preload="metadata" src="Video/ava.mp4"></video>
+                  <video muted playsinline loop preload="none" src="Video/ava.mp4"></video>
                 </div>
                 <div class="project-name">AVA</div>
               </a>
@@ -1714,8 +1795,9 @@
         return best;
       }
 
+      const stackMq = window.matchMedia('(max-width: 767px)');
       function syncInlineVideos() {
-        if (!mq.matches) {
+        if (!mq.matches || stackMq.matches) {
           list.querySelectorAll('.project-inline-preview video').forEach((v) => {
             v.pause();
             try { v.currentTime = 0; } catch (_) {}
@@ -1763,6 +1845,225 @@
       mq.addEventListener('change', requestSync);
       window.addEventListener('load', requestSync);
       requestSync();
+    })();
+
+
+    // Mobile: vertical stacked card carousel (swipe up/down), video cards, only the middle card plays
+    (function () {
+      const mq = window.matchMedia('(max-width: 767px)');
+      const items = Array.from(document.querySelectorAll('#projectsList .project-item'));
+      const screen = document.getElementById('main-content');
+      if (!items.length || !screen) return;
+
+      const n = items.length;
+      // Layout curve (CSS px at a 350px-wide centre card): distance from centre -> offset / scale / opacity
+      const STOPS = [0, 1, 2, 3, 3.6];
+      const OFFSET = [0, 126, 221, 286, 322];
+      const SCALE = [1, 0.714, 0.546, 0.386, 0.3];
+      const OPACITY = [1, 0.85, 0.6, 0.34, 0];
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const stack = document.createElement('section');
+      stack.className = 'mstack';
+      stack.id = 'mobileStack';
+      stack.setAttribute('aria-roledescription', 'carousel');
+      stack.setAttribute('aria-label', 'Projects. Swipe up or down to browse.');
+
+      const cards = items.map((item) => {
+        const link = item.querySelector('.project-link');
+        const a = document.createElement('a');
+        a.className = 'mcard';
+        a.href = link.getAttribute('href');
+        a.setAttribute('aria-label', (item.querySelector('.project-name').textContent || '').trim());
+        a.draggable = false;
+
+        const video = document.createElement('video');
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('muted', '');
+        video.preload = 'metadata';
+        video.dataset.src = item.getAttribute('data-video');
+        video.setAttribute('aria-hidden', 'true');
+        a.appendChild(video);
+
+        const num = document.createElement('span');
+        num.className = 'mcard__num';
+        num.textContent = item.querySelector('.project-number').textContent.trim();
+        const name = document.createElement('span');
+        name.className = 'mcard__name';
+        name.innerHTML = item.querySelector('.project-name').innerHTML;
+        a.appendChild(num);
+        a.appendChild(name);
+        stack.appendChild(a);
+        return { a, video, loaded: false };
+      });
+      screen.appendChild(stack);
+
+      let pos = 0;           // float index currently at the centre
+      let active = -1;       // index of the card playing
+      let rafId = null;
+      let scale = 1;         // layout scale factor relative to a 350px card
+
+      const wrap = (v) => ((v % n) + n) % n;
+      const delta = (i, p) => {
+        let d = (i - p) % n;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        return d;
+      };
+      function interp(arr, x) {
+        for (let k = 1; k < STOPS.length; k++) {
+          if (x <= STOPS[k]) {
+            const t = (x - STOPS[k - 1]) / (STOPS[k] - STOPS[k - 1]);
+            return arr[k - 1] + (arr[k] - arr[k - 1]) * t;
+          }
+        }
+        return arr[arr.length - 1];
+      }
+
+      function measure() {
+        const w = cards[0].a.offsetWidth || 350;
+        scale = w / 350;
+      }
+
+      function setActive(idx) {
+        if (idx === active) return;
+        active = idx;
+        cards.forEach((c, i) => {
+          if (i === idx) {
+            if (!c.loaded) { c.video.src = c.video.dataset.src + '#t=0.1'; c.loaded = true; }
+            const p = c.video.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } else {
+            c.video.pause();
+          }
+        });
+      }
+
+      function render() {
+        cards.forEach((c, i) => {
+          const d = delta(i, pos);
+          const ad = Math.abs(d);
+          if (ad > STOPS[STOPS.length - 1]) {
+            c.a.style.visibility = 'hidden';
+            c.a.style.opacity = '0';
+            return;
+          }
+          // lazy-load video metadata for visible cards
+          if (!c.loaded) {
+            c.video.src = c.video.dataset.src + '#t=0.1';
+            c.loaded = true;
+          }
+          const y = Math.sign(d) * interp(OFFSET, ad) * scale;
+          const sc = interp(SCALE, ad);
+          c.a.style.visibility = 'visible';
+          c.a.style.opacity = String(interp(OPACITY, ad));
+          c.a.style.zIndex = String(100 - Math.round(ad * 10));
+          c.a.style.transform = 'translate(-50%, calc(-50% + ' + y.toFixed(2) + 'px)) scale(' + sc.toFixed(4) + ')';
+          c.a.tabIndex = ad < 0.5 ? 0 : -1;
+        });
+        setActive(wrap(Math.round(pos)));
+      }
+
+      function animateTo(target, ms) {
+        if (rafId) cancelAnimationFrame(rafId);
+        const from = pos;
+        const dist = target - from;
+        if (reduce || ms <= 0 || Math.abs(dist) < 0.001) {
+          pos = target; pos = wrap(pos) ; render(); return;
+        }
+        const t0 = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, (now - t0) / ms);
+          const e = 1 - Math.pow(1 - t, 3);
+          pos = from + dist * e;
+          render();
+          if (t < 1) rafId = requestAnimationFrame(step);
+          else { rafId = null; pos = wrap(pos); render(); }
+        };
+        rafId = requestAnimationFrame(step);
+      }
+
+      // ----- touch / pointer drag (vertical) -----
+      const STEP_PX = () => 110 * scale;   // finger travel per card
+      let dragging = false, moved = false, startY = 0, startPos = 0, samples = [];
+
+      stack.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        dragging = true; moved = false;
+        startY = e.clientY; startPos = pos;
+        samples = [{ y: e.clientY, t: performance.now() }];
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        try { stack.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+
+      stack.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dy = startY - e.clientY;      // finger up => positive => next card
+        if (Math.abs(dy) > 6) moved = true;
+        pos = startPos + dy / STEP_PX();
+        const now = performance.now();
+        samples.push({ y: e.clientY, t: now });
+        while (samples.length > 2 && now - samples[0].t > 90) samples.shift();
+        render();
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        let v = 0; // cards per ms
+        if (samples.length > 1) {
+          const a = samples[0], b = samples[samples.length - 1];
+          const dt = b.t - a.t;
+          if (dt > 0) v = ((a.y - b.y) / dt) / STEP_PX();
+        }
+        const base = Math.round(pos);
+        const flick = Math.max(-3, Math.min(3, Math.round(v * 220)));
+        animateTo(base + flick, 320 + Math.abs(flick) * 60);
+      }
+      stack.addEventListener('pointerup', endDrag);
+      stack.addEventListener('pointercancel', endDrag);
+
+      // tap: centre card opens the project; any other card slides to the centre first
+      cards.forEach((c, i) => {
+        c.a.addEventListener('click', (e) => {
+          if (moved) { e.preventDefault(); e.stopImmediatePropagation(); moved = false; return; }
+          const d = delta(i, pos);
+          if (Math.abs(d) > 0.5) {
+            e.preventDefault(); e.stopImmediatePropagation();
+            animateTo(pos + d, 380);
+          }
+        });
+      });
+
+      // keyboard (accessibility)
+      window.addEventListener('keydown', (e) => {
+        if (!mq.matches) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); animateTo(Math.round(pos) + 1, 320); }
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); animateTo(Math.round(pos) - 1, 320); }
+      });
+
+      function sync() {
+        if (!mq.matches) {
+          cards.forEach((c) => c.video.pause());
+          active = -1;
+          return;
+        }
+        measure();
+        render();
+      }
+      window.addEventListener('resize', sync, { passive: true });
+      window.addEventListener('orientationchange', sync);
+      mq.addEventListener('change', sync);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) cards.forEach((c) => c.video.pause());
+        else if (mq.matches) { active = -1; render(); }
+      });
+      window.addEventListener('pageshow', () => { if (mq.matches) { active = -1; render(); } });
+      sync();
     })();
 
     // showreel demo
