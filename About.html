@@ -1528,6 +1528,11 @@
       .center {
         align-items: start;
         margin-top: 100px;
+        padding-bottom: calc(128px + 32px + env(safe-area-inset-bottom, 0px));
+      }
+      /* extra breathing room under the logo + hamburger (matches contact.html) */
+      .bottom-left {
+        bottom: calc(clamp(14px, 2.2vh, 28px) + 32px + env(safe-area-inset-bottom, 0px));
       }
     }
 
