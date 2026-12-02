@@ -113,7 +113,7 @@ def page_shell(*, prefix, title, desc, canonical, og_type, jsonld, body, keyword
 {body}
   <footer class="site-footer">
     <p><strong>Novifaro</strong> is a Toronto digital growth agency: digital marketing, SEO, web design and development, and AI systems.</p>
-    <p><a href="{prefix}contact.html">Start a project</a> · <a href="mailto:hello@isexperience.house">hello@isexperience.house</a> · <a href="tel:+16139226604">+1 613 922 6604</a></p>
+    <p><a href="{prefix}contact.html">Start a project</a> · <a href="mailto:isstudio.reg@gmail.com">isstudio.reg@gmail.com</a> · <a href="tel:+16139226604">+1 613 922 6604</a></p>
     <p>© 2026 Novifaro · Toronto, Ontario, Canada</p>
   </footer>
   <script>
