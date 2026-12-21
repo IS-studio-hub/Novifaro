@@ -111,6 +111,14 @@ tr:last-child td { border-bottom: 0; }
 .related a:hover { border-color: var(--accent); }
 .related .tag { display: block; margin-bottom: 2px; }
 
+/* article images */
+.fig { margin: 24px 0 28px; }
+.fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: var(--card); }
+.fig figcaption { font-size: .85rem; opacity: .85; margin-top: 8px; line-height: 1.5; }
+.fig--portrait { max-width: 420px; margin-left: auto; margin-right: auto; }
+.fig--hero { margin-top: 8px; }
+.card__img { display: block; width: calc(100% + 44px); margin: -22px -22px 12px; max-width: none; height: 170px; object-fit: cover; border-radius: 3px 3px 0 0; }
+
 /* blog index */
 .blog-hero { padding-bottom: 28px; }
 .cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; }

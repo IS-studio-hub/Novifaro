@@ -1,5 +1,5 @@
 # Blog content for Novifaro. Rendered to HTML by scripts/build_blog.py
-# Block types: ("p", html) ("ul", [html]) ("ol", [html]) ("table", [headers], [[cells]])
+# Block types: ("p", html) ("ul", [html]) ("ol", [html]) ("table", [headers], [[cells]]) ("img", file, alt, caption, ""|"portrait", w, h)
 
 DATE = "2026-11-20"
 
@@ -518,5 +518,114 @@ POSTS = [
  ("Should I choose paid ads or SEO?", "For most businesses the answer is both. Paid ads give speed and data, SEO builds a lasting, lower-cost source of customers."),
 ],
 "related": ["digital-marketing-strategy-90-day-plan", "measure-digital-marketing-roi", "small-business-seo-checklist-toronto"],
+},
+{
+"slug": "arbitrium-open-world-game-tel-aviv-1956",
+"date": "2026-12-20",
+"title": "Arbitrium: An Open-World Game Where You Live a Second Life in 1956 Tel Aviv",
+"short": "Arbitrium: Open-World Game in 1956 Tel Aviv",
+"desc": "Meet Arbitrium, an Unreal Engine 5 open-world life game set in 1956 Tel Aviv, where every character talks back by voice in Hebrew using AI. See the screenshots and how it works.",
+"category": "Game Development",
+"keywords": ["Arbitrium game", "open world game Tel Aviv", "Israeli AAA game", "1956 Tel Aviv", "AI NPC conversation", "talk to NPCs by voice", "Hebrew video game", "Unreal Engine 5 game", "life simulation game"],
+"hero": ("arbitrium/arbitrium-night-street-hebrew-hud.jpg", "Arbitrium in-game night street in 1956 Tel Aviv with a Hebrew interface and a boy crossing the road", "A night street in the current Arbitrium build, with the Hebrew interface, clock and minimap.", 749),
+"tldr": "Arbitrium is an open-world life game for PC, built in Unreal Engine 5, in which you start as a 13-year-old boy in 1956 Tel Aviv and become anyone: a grocer, a doctor, a bus driver or a smuggler. Every character is played by an AI language model, so you hold a key and talk to them freely by voice in Hebrew or English, and they answer in character with their own memory, mood and opinion of you. It is aiming to be the first open-world AAA game set in Israel.",
+"intro": "Most open-world games let you shoot, race or build. Arbitrium asks a different question: what if you could live an entire life in a real city, in a real year, and everyone you meet could actually talk back? This article introduces the game, shows screenshots from the current playable build, and explains the ideas and technology behind it.",
+"sections": [
+ ("What is Arbitrium?", [
+  ("p", "<strong>Arbitrium</strong> (subtitle in Hebrew: \"a second life in Tel Aviv\") is an open-world life game set in 1956 Tel Aviv. You begin as a 13-year-old boy in an apartment building, trying to find your way in life. From there the game has many endings, and how far you get depends on what you do and what people think of you."),
+  ("img", "arbitrium/arbitrium-1956-tel-aviv-street.jpg", "Arbitrium character, a 13-year-old boy in a striped shirt, standing on a 1956 Tel Aviv street with Bauhaus-style buildings", "The player character on a street of 1956 Tel Aviv, in the current Arbitrium build.", "portrait", 1000, 1299),
+  ("ul", [
+   "<strong>Open world.</strong> Walk, drive and ride through streets mapped from the real city.",
+   "<strong>Every action changes the world.</strong> Help, steal, work or fight and the city responds, like in real life.",
+   "<strong>Talk to anyone.</strong> Hold a key and speak. Every character has a job, a life, and clues for your next step.",
+  ]),
+ ]),
+ ("A real city, built from real map data", [
+  ("p", "The streets are generated from OpenStreetMap data of Tel Aviv and streamed with Unreal Engine's World Partition. The current build includes about 883 km of streets made from 7,663 generated road pieces, a day and night cycle with lit streets, a working bus line with stops and riders, and more than a dozen vintage vehicles you can drive."),
+  ("img", "arbitrium/arbitrium-vintage-car-driving.jpg", "Top-down view of a vintage car driving down a Tel Aviv street in Arbitrium", "Driving a vintage car through the city.", "", 1384, 612),
+  ("img", "arbitrium/arbitrium-street-building.jpg", "Arbitrium street corner with a first-aid station, a police car and townspeople in 1956 Tel Aviv", "A first-aid station and a police car on a Tel Aviv corner.", "", 1388, 611),
+ ]),
+ ("Be anyone: the jobs of 1956 Tel Aviv", [
+  ("p", "The design aims to include the work the real city offered in the mid-1950s. To follow any of these paths, the player has to do what it really took: the right skills, tools, money, permits, contacts and reputation."),
+  ("table", ["Area", "Example careers in the game design"], [
+   ["Trade and commerce", "Shopkeepers, grocers, market stall vendors, kiosk owners, street peddlers"],
+   ["Industry and workshops", "Tailors, shoemakers, bakers, printers, mechanics, carpenters, diamond cutters"],
+   ["Transport and the port", "Bus drivers, taxi and sherut drivers, porters, Jaffa port dockworkers, fishermen"],
+   ["Door to door", "Iceman, milkman, kerosene seller, knife sharpener, shoe shiner"],
+   ["Professions", "Doctors, nurses, pharmacists, teachers, lawyers, accountants"],
+   ["Culture and media", "Actors, musicians, journalists, painters, writers, waiters, café owners"],
+  ]),
+  ("p", "There is also a darker road. The game includes the 1950s underworld, such as black marketeers, smugglers and currency dealers, and crime carries real risks: being seen, the police, and rivals who remember."),
+ ]),
+ ("Talk to anyone: AI characters you speak to out loud", [
+  ("p", "Arbitrium has no dialogue trees. The player holds a key and speaks Hebrew or English into the microphone, and each character answers in character, with their own memory, mood, opinion of the player and voice. Conversations create stories nobody scripted."),
+  ("ol", [
+   "<strong>You speak.</strong> Hold the talk key and say anything, in Hebrew or English.",
+   "<strong>Understood.</strong> Speech-to-text turns your voice into words in real time.",
+   "<strong>The person thinks.</strong> A language model plays the character, using their personality, job, mood, memories, and trust and love toward you.",
+   "<strong>Grounded.</strong> The answer draws on the world's lore and on what is happening in the game right now.",
+   "<strong>They answer.</strong> The reply is spoken in Hebrew with its own voice, head movement and lip-sync.",
+  ]),
+  ("p", "The AI runs in the background and spends tokens only when the story needs to change. In internal testing, answer quality scored 4.72 out of 5. The current build has Hebrew speech input, a Hebrew-tuned prompt with a game glossary and lore retrieval, and a free local Hebrew voice for each character."),
+ ]),
+ ("A living city", [
+  ("p", "Every resident works one or more real 1950s jobs and has a family, a weekly routine and an opinion of you. They cook, go to work, take the bus, go to school, visit the clinic and sleep, and they remember what you did. The city census has 5,022 characters: 22 hand-written residents with full weekly lives, plus thousands of generated people with schedules and needs. Nine furnished apartments can be entered."),
+  ("img", "arbitrium/arbitrium-tel-aviv-residents.jpg", "Three men in light shirts talk with the boy in a Tel Aviv apartment stairwell in Arbitrium", "Residents of the building, each a distinct person.", "", 1400, 1002),
+  ("img", "arbitrium/arbitrium-bialik-school.jpg", "The boy standing outside the Bialik School in Arbitrium", "Outside the Bialik School.", "", 1400, 682),
+ ]),
+ ("Trust and love decide everything", [
+  ("p", "People help you with money, favours and secrets, but only as much as they trust and love you. Every system feeds that relationship, so the same city plays differently for every player."),
+  ("ul", [
+   "<strong>Relationships:</strong> each character tracks how much they trust and love you. Parents may give pocket money, or not.",
+   "<strong>Making a living:</strong> work, trade or steal, with the risk of being seen.",
+   "<strong>Growing up:</strong> start at 13 in 1956 and grow up; romance, marriage and moving out open later, toward many endings.",
+   "<strong>Survival:</strong> hunger, thirst, sleep, injuries and illness, treated at the local first-aid clinic.",
+   "<strong>The world:</strong> drive, climb and fight, with day and night.",
+   "<strong>Language:</strong> full Hebrew and English interface, right-to-left layout and Hebrew voices.",
+  ]),
+  ("img", "arbitrium/arbitrium-first-aid-clinic-interior.jpg", "Interior of a 1950s first-aid clinic in Arbitrium with a reception desk and a nurse", "The first-aid clinic interior, where injuries and illness are treated.", "", 900, 611),
+  ("img", "arbitrium/arbitrium-working-tv-set.jpg", "A vintage television set glowing on a wooden cabinet in an Arbitrium apartment", "Details like a working TV set make the apartments feel lived in.", "", 900, 616),
+ ]),
+ ("Built on the AAA toolchain", [
+  ("table", ["Technology", "What it does in Arbitrium"], [
+   ["Unreal Engine 5", "Custom C++ modules for vehicles, wall collision, world streaming and the boot flow"],
+   ["MetaHuman and cloth", "Distinct faces for each person and period clothing with real cloth physics"],
+   ["Blender pipeline", "Procedural apartments and furniture, plus vehicles cut and rigged for driving"],
+   ["AI conversation", "Speech-to-text, a Hebrew-tuned model, lore retrieval and local Hebrew voices, used only when needed"],
+   ["Real map data", "OpenStreetMap streets of Tel Aviv, streamed with World Partition"],
+   ["Simulation", "Schedules, needs, traffic, crossings, survival and relationship systems"],
+  ]),
+  ("p", "This is a playable build, not a concept. The project has roughly 20,000 lines of C++ and about 74,000 lines of gameplay scripting across 139 modules, a bilingual Hebrew and English interface, and 81 kitchen doors and drawers that open with things inside."),
+ ]),
+ ("Why an Israeli open-world game, and why now", [
+  ("p", "According to a sponsored Jerusalem Post report, around 4 million Israelis play video games, about 44% of the population. Reported figures put Israel's games industry at roughly $9 billion, but it is led by mobile and casual companies such as Playtika, Moon Active and Plarium. There is no Israeli open-world AAA game, and no game about life in Israel."),
+  ("p", "Games built around a country's own story have recently become global hits. Black Myth: Wukong from China sold 20 million copies in its first month, according to Guinness World Records. Kingdom Come: Deliverance II from Czechia sold about 6 million copies in roughly 17 months, according to GamesRadar. inZOI from Korea sold 1 million copies in the first week of early access, according to Krafton."),
+  ("table", ["Game", "Open-world city", "Life simulation", "Free voice talk with AI characters", "Israel and Hebrew"], [
+   ["Grand Theft Auto V", "Yes", "Partial", "No", "No"],
+   ["The Sims 4", "No", "Yes", "No", "No"],
+   ["inZOI", "Partial", "Yes", "Partial", "No"],
+   ["Kingdom Come: Deliverance II", "Yes", "Partial", "No", "No"],
+   ["Arbitrium", "Yes", "Yes", "Yes", "Yes"],
+  ]),
+  ("p", "The comparison table is our own assessment of each game's main features."),
+ ]),
+ ("What comes next", [
+  ("ol", [
+   "<strong>Now:</strong> playable systems in a single working build: city, residents, AI conversation, driving, survival and Hebrew UI.",
+   "<strong>Next:</strong> a vertical slice, a polished hour of story and play for partners, press and a first trailer.",
+   "<strong>Then:</strong> a Steam page and PC Early Access, building wishlists and community.",
+   "<strong>Launch:</strong> version 1.0 for PC, followed by PlayStation and Xbox.",
+  ]),
+  ("p", "Arbitrium is looking for partners from the games industry: investment, publishing and production support to grow from a founder-built game into a studio. To talk about the project, <a href=\"../contact.html\">contact Novifaro</a>."),
+ ]),
+],
+"faq": [
+ ("What is Arbitrium?", "Arbitrium is an open-world life game set in 1956 Tel Aviv. You start as a 13-year-old boy and can become a shopkeeper, a doctor, a bus driver, a smuggler or many other characters, with many possible endings."),
+ ("Can you really talk to characters by voice?", "Yes. In the current build the player holds a key and speaks Hebrew or English, and each character answers in character, in spoken Hebrew, using an AI language model with their own memory, mood and opinion of you."),
+ ("What engine is Arbitrium made with?", "Unreal Engine 5, with custom C++ systems, MetaHuman characters, a Blender asset pipeline and OpenStreetMap data for the streets of Tel Aviv."),
+ ("What platforms is it planned for?", "PC is the launch platform, with a Steam page and Early Access planned, followed by a 1.0 release on PC and then PlayStation and Xbox."),
+ ("Does the game have a release date?", "No release date has been announced. The next milestone is a vertical slice, a polished hour of story and play."),
+],
+"related": ["ai-sales-assistant-website-visitors-to-customers", "ai-automation-for-small-business", "what-is-generative-engine-optimization-geo"],
 },
 ]

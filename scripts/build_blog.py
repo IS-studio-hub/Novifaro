@@ -29,6 +29,12 @@ def render_block(b):
         return "<ul>" + "".join(f"<li>{x}</li>" for x in b[1]) + "</ul>"
     if t == "ol":
         return "<ol>" + "".join(f"<li>{x}</li>" for x in b[1]) + "</ol>"
+    if t == "img":
+        # ("img", filename, alt, caption[, "portrait"])
+        cls = "fig fig--portrait" if len(b) > 4 and b[4] == "portrait" else "fig"
+        return (f'<figure class="{cls}"><img src="../Assets/blog/{b[1]}" alt="{esc(b[2])}" width="{b[5] if len(b) > 5 else 1400}" '
+                f'height="{b[6] if len(b) > 6 else 800}" loading="lazy" decoding="async" />'
+                f'<figcaption>{b[3]}</figcaption></figure>')
     if t == "table":
         head = "".join(f"<th scope=\"col\">{h}</th>" for h in b[1])
         rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in b[2])
@@ -40,6 +46,8 @@ def post_text(p):
     for h, blocks in p["sections"]:
         parts.append(h)
         for b in blocks:
+            if b[0] == "img":
+                parts.append(b[3]); continue
             parts.append(" ".join(b[1]) if b[0] in ("ul", "ol") else (" ".join(" ".join(r) for r in b[2]) if b[0] == "table" else b[1]))
     for q, a in p["faq"]:
         parts += [q, a]
@@ -58,7 +66,9 @@ NAV = """<nav class="pills" id="primary-nav" aria-label="Primary">
         <a class="pill" href="{p}contact.html"><i class="dot" aria-hidden="true"></i> Let's Talk</a>
       </nav>"""
 
-def page_shell(*, prefix, title, desc, canonical, og_type, jsonld, body, keywords=None, extra_meta=""):
+def page_shell(*, prefix, title, desc, canonical, og_type, jsonld, body, keywords=None, extra_meta="", og_img=None):
+    og = og_img or OG_IMG
+    tw = "summary_large_image" if og_img else "summary"
     kw = f'\n  <meta name="keywords" content="{esc(", ".join(keywords))}" />' if keywords else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -77,12 +87,12 @@ def page_shell(*, prefix, title, desc, canonical, og_type, jsonld, body, keyword
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{canonical}" />
-  <meta property="og:image" content="{OG_IMG}" />
+  <meta property="og:image" content="{og}" />
   <meta property="og:locale" content="en_CA" />{extra_meta}
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="{tw}" />
   <meta name="twitter:title" content="{esc(title)}" />
   <meta name="twitter:description" content="{esc(desc)}" />
-  <meta name="twitter:image" content="{OG_IMG}" />
+  <meta name="twitter:image" content="{og}" />
   <link rel="icon" href="{prefix}Assets/brand/novifaro-circle.png" type="image/png" />
   <link rel="alternate" type="application/rss+xml" title="Novifaro Blog" href="{SITE}/blog/feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -152,6 +162,11 @@ def build_post(p, by_slug):
     related = "".join(
         f'<li><a href="{r}.html"><span class="tag">{esc(by_slug[r]["category"])}</span><strong>{esc(by_slug[r]["short"])}</strong></a></li>'
         for r in p["related"])
+    hero = p.get("hero")
+    hero_html = ""
+    if hero:
+        hero_html = (f'      <figure class="fig fig--hero"><img src="../Assets/blog/{hero[0]}" alt="{esc(hero[1])}" width="1400" height="{hero[3] if len(hero) > 3 else 749}" fetchpriority="high" decoding="async" />'
+                     f'<figcaption>{hero[2]}</figcaption></figure>\n')
     body = f"""  <main id="main">
     <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span>{esc(p['short'])}</span></nav>
@@ -160,7 +175,7 @@ def build_post(p, by_slug):
       <p class="meta">By <span itemprop="author">Novifaro</span> · Published <time datetime="{DATE}" itemprop="datePublished">{human_date(DATE)}</time> · Updated <time datetime="{DATE}" itemprop="dateModified">{human_date(DATE)}</time> · {mins} min read</p>
       <aside class="tldr" aria-label="Quick answer"><h2>Quick answer</h2><p>{p['tldr']}</p></aside>
       <p class="lede">{p['intro']}</p>
-      <nav class="toc" aria-label="Table of contents"><h2>In this article</h2><ol>{toc}</ol></nav>
+{hero_html}      <nav class="toc" aria-label="Table of contents"><h2>In this article</h2><ol>{toc}</ol></nav>
       <div itemprop="articleBody">
 {secs}
       <section class="sec" id="faq"><h2>Frequently asked questions</h2>{faq}</section>
@@ -185,7 +200,7 @@ def build_post(p, by_slug):
           "articleSection": p["category"],
           "keywords": ", ".join(p["keywords"]),
           "wordCount": wc,
-          "image": OG_IMG,
+          "image": (SITE + "/Assets/blog/" + p["hero"][0]) if p.get("hero") else OG_IMG,
           "author": {"@type": "Organization", "name": "Novifaro", "url": SITE + "/"},
           "publisher": {"@type": "Organization", "name": "Novifaro", "url": SITE + "/",
                         "logo": {"@type": "ImageObject", "url": LOGO}},
@@ -214,14 +229,16 @@ def build_post(p, by_slug):
   <meta property="article:section" content="{esc(p['category'])}" />
   <meta property="article:author" content="Novifaro" />"""
     return page_shell(prefix="../", title=p["title"] + " | Novifaro", desc=p["desc"], canonical=url,
-                      og_type="article", jsonld=jsonld, body=body, keywords=p["keywords"], extra_meta=extra)
+                      og_type="article", jsonld=jsonld, body=body, keywords=p["keywords"], extra_meta=extra,
+                      og_img=(SITE + "/Assets/blog/" + p["hero"][0]) if p.get("hero") else None)
 
 def build_index(posts):
     url = SITE + "/blog.html"
     cards = ""
     for p in posts:
+        thumb = (f'<img class="card__img" src="Assets/blog/{p["hero"][0]}" alt="" width="1400" height="{p["hero"][3] if len(p["hero"]) > 3 else 749}" loading="lazy" decoding="async" />' if p.get("hero") else "")
         cards += f"""<li class="card"><a href="blog/{p['slug']}.html">
-          <span class="tag">{esc(p['category'])}</span>
+          {thumb}<span class="tag">{esc(p['category'])}</span>
           <h2>{esc(p['title'])}</h2>
           <p>{esc(p['desc'])}</p>
           <span class="more">{read_minutes(p)} min read · {human_date(p.get('date', DEFAULT_DATE))} →</span></a></li>
