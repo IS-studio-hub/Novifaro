@@ -21,6 +21,10 @@ def human_date(iso):
     d = date.fromisoformat(iso)
     return d.strftime("%B %-d, %Y")
 
+def asset(path):
+    """Blog images live in Assets/blog; project screenshots stay in Assets/site-shots."""
+    return "Assets/" + path if path.startswith("site-shots/") else "Assets/blog/" + path
+
 def render_block(b):
     t = b[0]
     if t == "p":
@@ -32,7 +36,7 @@ def render_block(b):
     if t == "img":
         # ("img", filename, alt, caption[, "portrait"])
         cls = "fig fig--portrait" if len(b) > 4 and b[4] == "portrait" else "fig"
-        return (f'<figure class="{cls}"><img src="../Assets/blog/{b[1]}" alt="{esc(b[2])}" width="{b[5] if len(b) > 5 else 1400}" '
+        return (f'<figure class="{cls}"><img src="../{asset(b[1])}" alt="{esc(b[2])}" width="{b[5] if len(b) > 5 else 1400}" '
                 f'height="{b[6] if len(b) > 6 else 800}" loading="lazy" decoding="async" />'
                 f'<figcaption>{b[3]}</figcaption></figure>')
     if t == "table":
@@ -165,7 +169,7 @@ def build_post(p, by_slug):
     hero = p.get("hero")
     hero_html = ""
     if hero:
-        hero_html = (f'      <figure class="fig fig--hero"><img src="../Assets/blog/{hero[0]}" alt="{esc(hero[1])}" width="1400" height="{hero[3] if len(hero) > 3 else 749}" fetchpriority="high" decoding="async" />'
+        hero_html = (f'      <figure class="fig fig--hero"><img src="../{asset(hero[0])}" alt="{esc(hero[1])}" width="{hero[4] if len(hero) > 4 else 1400}" height="{hero[3] if len(hero) > 3 else 749}" fetchpriority="high" decoding="async" />'
                      f'<figcaption>{hero[2]}</figcaption></figure>\n')
     body = f"""  <main id="main">
     <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
@@ -200,7 +204,7 @@ def build_post(p, by_slug):
           "articleSection": p["category"],
           "keywords": ", ".join(p["keywords"]),
           "wordCount": wc,
-          "image": (SITE + "/Assets/blog/" + p["hero"][0]) if p.get("hero") else OG_IMG,
+          "image": (SITE + "/" + asset(p["hero"][0])) if p.get("hero") else OG_IMG,
           "author": {"@type": "Organization", "name": "Novifaro", "url": SITE + "/"},
           "publisher": {"@type": "Organization", "name": "Novifaro", "url": SITE + "/",
                         "logo": {"@type": "ImageObject", "url": LOGO}},
@@ -230,13 +234,13 @@ def build_post(p, by_slug):
   <meta property="article:author" content="Novifaro" />"""
     return page_shell(prefix="../", title=p["title"] + " | Novifaro", desc=p["desc"], canonical=url,
                       og_type="article", jsonld=jsonld, body=body, keywords=p["keywords"], extra_meta=extra,
-                      og_img=(SITE + "/Assets/blog/" + p["hero"][0]) if p.get("hero") else None)
+                      og_img=(SITE + "/" + asset(p["hero"][0])) if p.get("hero") else None)
 
 def build_index(posts):
     url = SITE + "/blog.html"
     cards = ""
     for p in posts:
-        thumb = (f'<img class="card__img" src="Assets/blog/{p["hero"][0]}" alt="" width="1400" height="{p["hero"][3] if len(p["hero"]) > 3 else 749}" loading="lazy" decoding="async" />' if p.get("hero") else "")
+        thumb = (f'<img class="card__img" src="{asset(p["hero"][0])}" alt="" width="1400" height="{p["hero"][3] if len(p["hero"]) > 3 else 749}" loading="lazy" decoding="async" />' if p.get("hero") else "")
         cards += f"""<li class="card"><a href="blog/{p['slug']}.html">
           {thumb}<span class="tag">{esc(p['category'])}</span>
           <h2>{esc(p['title'])}</h2>

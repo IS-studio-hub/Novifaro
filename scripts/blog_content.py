@@ -629,3 +629,6 @@ POSTS = [
 "related": ["ai-sales-assistant-website-visitors-to-customers", "ai-automation-for-small-business", "what-is-generative-engine-optimization-geo"],
 },
 ]
+
+from blog_projects import PROJECT_POSTS
+POSTS += PROJECT_POSTS
