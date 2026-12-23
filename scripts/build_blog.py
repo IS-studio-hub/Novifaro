@@ -148,6 +148,7 @@ def page_shell(*, prefix, title, desc, canonical, og_type, jsonld, body, keyword
     mql.addEventListener('change', function () {{ setOpen(false); }});
   }})();
   </script>
+  <script defer src="{prefix}js/novi.js"></script>
 </body>
 </html>
 """

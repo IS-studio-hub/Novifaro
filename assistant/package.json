@@ -1,0 +1,24 @@
+{
+  "name": "novifaro-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node --env-file-if-exists=.env server/index.mjs",
+    "knowledge": "node --env-file-if-exists=.env scripts/build-knowledge.mjs",
+    "avatar": "esbuild avatar/avatar.js --bundle --minify --format=esm --target=es2020 --outfile=../js/novi-avatar.js",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "node-html-parser": "^9.0.22",
+    "three": "^0.188.0"
+  },
+  "dependencies": {
+    "openai": "^7.82.1"
+  }
+}
