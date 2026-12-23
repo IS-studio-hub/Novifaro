@@ -450,6 +450,8 @@
       position: fixed;
       bottom: clamp(80px, 10vh, 120px);
       left: clamp(16px, 2vw, 32px);
+      max-width: min(480px, calc(100vw - 32px));
+      line-height: 1.45;
       background: var(--fg);
       color: var(--bg);
       padding: .75rem 1.25rem;
@@ -615,14 +617,31 @@
       const formHoney = document.getElementById('formHoney');
       if (!form) return;
 
-      function showToast(message) {
+      let toastTimer;
+      // duration 0 keeps the toast up until the next one replaces it
+      function showToast(message, duration = 4500) {
         if (!toast) return;
+        clearTimeout(toastTimer);
         toast.textContent = message;
         toast.classList.add('show');
-        setTimeout(() => {
+        if (!duration) return;
+        toastTimer = setTimeout(() => {
           toast.classList.remove('show');
           toast.textContent = '';
-        }, 4500);
+        }, duration);
+      }
+
+      // Turn a failed submission into a reason the visitor can understand
+      function failureReason(status, serviceMessage) {
+        if (/activat/i.test(serviceMessage)) return 'this form has not been activated yet.';
+        if (status === 429) return 'too many messages were sent. Please wait a few minutes and try again.';
+        if (status >= 500) return 'the form service is temporarily unavailable. Please try again later.';
+        if (serviceMessage) return /[.!?]$/.test(serviceMessage) ? serviceMessage : `${serviceMessage}.`;
+        return `the form service did not accept the message${status ? ` (error ${status})` : ''}.`;
+      }
+
+      function showFailure(reason) {
+        showToast(`Not sent: ${reason} You can also email ${FORM_EMAIL}.`, 12000);
       }
 
       form.addEventListener('submit', async (e) => {
@@ -643,7 +662,7 @@
         const message = document.getElementById('message').value.trim();
 
         if (submitBtn) submitBtn.disabled = true;
-        showToast('Sending…');
+        showToast('Sending…', 0);
 
         try {
           const response = await fetch(FORM_ENDPOINT, {
@@ -667,14 +686,21 @@
           });
 
           const result = await response.json().catch(() => ({}));
-          if (!response.ok || result.success === 'false' || result.error) {
-            throw new Error(result.message || result.error || 'Form submit failed');
+          if (!response.ok || String(result?.success) !== 'true') {
+            const serviceMessage = String(result?.message || result?.error || '').trim();
+            console.error('Contact form failed:', response.status, serviceMessage);
+            showFailure(failureReason(response.status, serviceMessage));
+            return;
           }
 
-          showToast('Message sent! We\'ll be in touch soon.');
+          showToast('Successfully sent! We\'ll be in touch soon.', 7000);
           form.reset();
-        } catch {
-          showToast('Could not send. Please email isstudio.reg@gmail.com directly.');
+        } catch (err) {
+          // fetch only rejects when the service could not be reached
+          console.error('Contact form failed:', err);
+          showFailure(navigator.onLine
+            ? 'we could not reach the form service. A network problem or an ad blocker may be blocking it.'
+            : 'you appear to be offline. Check your internet connection and try again.');
         } finally {
           if (submitBtn) submitBtn.disabled = false;
         }
