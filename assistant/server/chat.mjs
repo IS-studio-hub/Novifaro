@@ -3,6 +3,7 @@ import OpenAI from 'openai';
 import { SYSTEM, TOOLS } from './prompt.mjs';
 import { search, format, pages } from './knowledge.mjs';
 import { buildQuote } from './quote.mjs';
+import { dashFilter, plainDashes } from './dashes.mjs';
 
 const MODEL = process.env.ASSISTANT_MODEL || 'gpt-6.2-sol';
 const EFFORT = process.env.ASSISTANT_EFFORT || 'low';
@@ -44,6 +45,9 @@ async function context({ history, page, quote }) {
   ].filter(Boolean).join('\n\n');
 }
 
+// Quote fields Novi writes. Names, companies and contact details stay exactly as typed.
+const PROSE = ['project_description', 'business_objectives', 'technical_requirements', 'estimated_scope', 'timeline_and_budget', 'additional_information'];
+
 /** Runs one reply. emit(event, data) receives text, quote and done. */
 export async function reply(request, emit, signal) {
   const { history } = request;
@@ -67,13 +71,15 @@ export async function reply(request, emit, signal) {
       input,
     }, { signal });
     let first = true, response;
+    const clean = dashFilter(say);
     for await (const event of stream) {
       if (event.type === 'response.completed' || event.type === 'response.incomplete' || event.type === 'response.failed') response = event.response;
       if (event.type !== 'response.output_text.delta') continue;
       if (first && full && !/\s$/.test(full)) say('\n\n');
       first = false;
-      say(event.delta);
+      clean.write(event.delta);
     }
+    clean.end();
     if (!response || response.status === 'failed') throw new Error(`Response ended early: ${response?.error?.code ?? 'no final event'}`);
     if (process.env.LOG_USAGE) console.log('usage', JSON.stringify({ status: response.status, in: response.usage?.input_tokens, cached: response.usage?.input_tokens_details?.cached_tokens, out: response.usage?.output_tokens }));
 
@@ -89,6 +95,7 @@ export async function reply(request, emit, signal) {
       if (call.name === 'search_knowledge' && typeof args?.query === 'string') {
         output = format(await search(args.query, { limit: 7, client })) || 'Nothing on the website matches that.';
       } else if (call.name === 'submit_quote_request' && args) {
+        for (const key of PROSE) if (typeof args[key] === 'string') args[key] = plainDashes(args[key]);
         const built = buildQuote(args, visitorText);
         if (built.fields) { quote = built.fields; output = 'Handed to the page.'; } else output = `Not submitted. ${built.error}`;
       } else output = 'Invalid tool call.';
