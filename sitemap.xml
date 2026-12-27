@@ -26,7 +26,72 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://novifaro.ca/privacy-sentinel.html</loc>
+    <loc>https://novifaro.ca/privacy-gatorade.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novifaro.ca/privacy-magic-spoon.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novifaro.ca/privacy-ozint-security.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novifaro.ca/privacy-superlocal.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novifaro.ca/privacy-dahari.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novifaro.ca/privacy-lonely-ghost.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novifaro.ca/privacy-blair-and-jack.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novifaro.ca/privacy-sewer-squad.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novifaro.ca/privacy-tel-aviv.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novifaro.ca/privacy-dooogs.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novifaro.ca/privacy-ava.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novifaro.ca/privacy-oil-and-water.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novifaro.ca/privacy-3d-portfolio.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://novifaro.ca/privacy-rumors.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

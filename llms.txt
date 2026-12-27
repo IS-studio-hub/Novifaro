@@ -20,7 +20,23 @@ Novifaro is a Toronto, Ontario, Canada studio for brand strategy, digital produc
 - [Work](https://novifaro.ca/work.html): Campaign sites, products, and digital experiences
 - [Blog](https://novifaro.ca/blog.html): Guides on digital marketing, SEO, GEO, web design, and AI systems
 - [Contact](https://novifaro.ca/contact.html): Start a project
-- [Privacy — Sentinel](https://novifaro.ca/privacy-sentinel.html): Sentinel product privacy policy
+
+## Privacy policies
+
+- [Gatorade](https://novifaro.ca/privacy-gatorade.html): Privacy policy for the Gatorade website
+- [Magic Spoon](https://novifaro.ca/privacy-magic-spoon.html): Privacy policy for the Magic Spoon website
+- [Ozint Security](https://novifaro.ca/privacy-ozint-security.html): Privacy policy for the Ozint Security website
+- [Superlocal](https://novifaro.ca/privacy-superlocal.html): Privacy policy for the Superlocal website
+- [Dahari](https://novifaro.ca/privacy-dahari.html): Privacy policy for the Dahari website
+- [Lonely Ghost](https://novifaro.ca/privacy-lonely-ghost.html): Privacy policy for the Lonely Ghost website
+- [Blair & Jack](https://novifaro.ca/privacy-blair-and-jack.html): Privacy policy for the Blair & Jack website
+- [Sewer Squad](https://novifaro.ca/privacy-sewer-squad.html): Privacy policy for the Sewer Squad website
+- [Tel Aviv](https://novifaro.ca/privacy-tel-aviv.html): Privacy policy for the Tel Aviv website
+- [Dooogs!](https://novifaro.ca/privacy-dooogs.html): Privacy policy for the Dooogs! website
+- [Ava](https://novifaro.ca/privacy-ava.html): Privacy policy for the Ava website
+- [Oil + Water](https://novifaro.ca/privacy-oil-and-water.html): Privacy policy for the Oil + Water website
+- [3D Portfolio](https://novifaro.ca/privacy-3d-portfolio.html): Privacy policy for the 3D Portfolio website
+- [Rumors](https://novifaro.ca/privacy-rumors.html): Privacy policy for the Rumors website
 
 ## Blog articles
 
