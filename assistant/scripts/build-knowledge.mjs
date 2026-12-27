@@ -60,7 +60,7 @@ function sections(root) {
 }
 
 // 2. Main pages
-for (const [file, kind] of [['index.html', 'home'], ['About.html', 'about'], ['work.html', 'work'], ['contact.html', 'contact'], ['privacy-sentinel.html', 'policy']]) {
+for (const [file, kind] of [['index.html', 'home'], ['About.html', 'about'], ['work.html', 'work'], ['contact.html', 'contact']]) {
   const doc = parse(read(file)); const url = SITE + (file === 'index.html' ? '' : file); const title = titleOf(doc);
   pages.push({ url, title, kind, summary: meta(doc, 'description') });
   add({ url, title, kind, heading: 'Page summary', text: meta(doc, 'description') });

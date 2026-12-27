@@ -14,7 +14,6 @@ const cases = [
   ['how do I measure ROI', /measure-digital-marketing-roi/],
   ['Google Maps ranking for my shop', /local-seo/],
   ['skincare website', /oil-and-water|blair/],
-  ['sentinel privacy policy', /privacy-sentinel/],
 ];
 const semantic = [
   ['where are you located', /contact|About/],
