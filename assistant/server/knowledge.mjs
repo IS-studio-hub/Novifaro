@@ -64,7 +64,7 @@ export async function search(query, { limit = 6, client } = {}) {
   const keyword = byKeyword(query), meaning = await byMeaning(query, client);
   const rank = (scores, min) => new Map(scores.map((s, i) => [i, s]).filter(([, s]) => s >= min).sort((a, b) => b[1] - a[1]).map(([i], r) => [i, r]));
   const kr = rank(keyword, MIN_KEYWORD), mr = meaning ? rank(meaning, MIN_MEANING) : new Map();
-  const perPage = new Map(), policy = /privacy|policy|personal data/i.test(query);
+  const perPage = new Map(), policy = /privacy|polic(y|ies)|personal (data|information)|cookies/i.test(query);
   return [...new Set([...kr.keys(), ...mr.keys()])].map((i) => {
     let score = (kr.has(i) ? 0.8 / (12 + kr.get(i)) : 0) + (mr.has(i) ? 1 / (12 + mr.get(i)) : 0);
     if (chunks[i].kind === 'policy' && !policy) score *= 0.3;

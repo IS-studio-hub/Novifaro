@@ -59,8 +59,9 @@ function sections(root) {
   for (const o of org.hasOfferCatalog.itemListElement) add({ url: `${SITE}About.html`, title: 'Novifaro services', kind: 'service', heading: o.itemOffered.name, text: `Service offered by Novifaro: ${o.itemOffered.name}. ${o.itemOffered.description}` });
 }
 
-// 2. Main pages
-for (const [file, kind] of [['index.html', 'home'], ['About.html', 'about'], ['work.html', 'work'], ['contact.html', 'contact']]) {
+// 2. Main pages, and the privacy policy of each portfolio site
+const policies = fs.readdirSync(ROOT).filter((f) => /^privacy-.+\.html$/.test(f)).sort().map((f) => [f, 'policy']);
+for (const [file, kind] of [['index.html', 'home'], ['About.html', 'about'], ['work.html', 'work'], ['contact.html', 'contact'], ...policies]) {
   const doc = parse(read(file)); const url = SITE + (file === 'index.html' ? '' : file); const title = titleOf(doc);
   pages.push({ url, title, kind, summary: meta(doc, 'description') });
   add({ url, title, kind, heading: 'Page summary', text: meta(doc, 'description') });

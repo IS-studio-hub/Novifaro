@@ -14,6 +14,9 @@ const cases = [
   ['how do I measure ROI', /measure-digital-marketing-roi/],
   ['Google Maps ranking for my shop', /local-seo/],
   ['skincare website', /oil-and-water|blair/],
+  ['Rumors privacy policy', /privacy-rumors/],
+  ['does the Gatorade site use cookies', /privacy-gatorade/],
+  ['what personal information does Sewer Squad collect', /privacy-sewer-squad/],
 ];
 const semantic = [
   ['where are you located', /contact|About/],
