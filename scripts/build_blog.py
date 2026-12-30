@@ -148,6 +148,7 @@ def page_shell(*, prefix, title, desc, canonical, og_type, jsonld, body, keyword
     mql.addEventListener('change', function () {{ setOpen(false); }});
   }})();
   </script>
+  <script defer src="{prefix}js/site-updates.js"></script>
   <script defer src="{prefix}js/novi.js"></script>
 </body>
 </html>
@@ -237,6 +238,20 @@ def build_post(p, by_slug):
                       og_type="article", jsonld=jsonld, body=body, keywords=p["keywords"], extra_meta=extra,
                       og_img=(SITE + "/" + asset(p["hero"][0])) if p.get("hero") else None)
 
+def build_template():
+    """The page that shows articles written on admin.html (js/site-updates.js fills it in)."""
+    url = f"{SITE}/blog/article.html"
+    body = """  <main id="main">
+    <article class="post">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span>Article</span></nav>
+      <h1>Opening the article</h1>
+      <p class="lede">One moment.</p>
+      <aside class="cta"><h2>Want help growing your business online?</h2><p>Novifaro is a Toronto digital growth agency. We combine digital marketing and SEO, website design and development, and AI systems to bring you more qualified leads and measurable results.</p><a class="btn" href="../contact.html">&gt;_START_A_PROJECT</a></aside>
+    </article>
+  </main>"""
+    return page_shell(prefix="../", title="Article | Novifaro", desc="An article from the Novifaro blog.", canonical=url,
+                      og_type="article", jsonld={"@context": "https://schema.org", "@type": "WebPage", "url": url}, body=body)
+
 def build_index(posts):
     url = SITE + "/blog.html"
     cards = ""
@@ -320,6 +335,8 @@ def main():
             assert r in by_slug, r
         with open(os.path.join(ROOT, "blog", p["slug"] + ".html"), "w") as f:
             f.write(build_post(p, by_slug))
+    with open(os.path.join(ROOT, "blog", "article.html"), "w") as f:
+        f.write(build_template())
     with open(os.path.join(ROOT, "blog.html"), "w") as f:
         f.write(build_index(posts))
     with open(os.path.join(ROOT, "blog", "feed.xml"), "w") as f:

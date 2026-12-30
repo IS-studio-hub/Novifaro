@@ -35,7 +35,7 @@
   }[kind];
 
   /* ---------- state (kept per tab, so the chat follows the visitor between pages) ---------- */
-  let state = { messages: [], open: false, quote: null, teased: false };
+  let state = { id: null, messages: [], open: false, quote: null, teased: false };
   try { state = { ...state, ...JSON.parse(sessionStorage.getItem(STORE) || '{}') }; } catch { /* storage blocked */ }
   const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify(state)); } catch { /* storage blocked */ } };
 
@@ -137,7 +137,7 @@
         <button type="button" class="close" aria-label="Close chat" title="Close">${icon('<path d="M6 6l12 12M18 6L6 18"/>')}</button></header>
       <div class="log"></div>
       <form><textarea rows="1" maxlength="2000" dir="auto" aria-label="Message Novi" placeholder="Ask about services, projects, or a quote"></textarea><button class="send" aria-label="Send" disabled>${icon('<path d="M12 19V5M5 12l7-7 7 7"/>')}</button></form>
-      <p class="fine">Novi is an AI and can make mistakes. Please don’t share sensitive information.</p>
+      <p class="fine">Novi is an AI and can make mistakes. Chats are saved so our team can follow up. Please don’t share sensitive information.</p>
     </section>
     <div class="sr" aria-live="polite"></div>
   </div>`;
@@ -263,7 +263,7 @@
     const slow = setTimeout(() => run.abort('timeout'), 75_000);
     try {
       const res = await fetch(`${API}/api/chat`, { method: 'POST', signal: run.signal, headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ page: PAGE, quote: state.quote?.status, messages: state.messages.slice(-40).map(({ role, text, sig }) => ({ role, text, sig })) }) });
+        body: JSON.stringify({ id: state.id ||= crypto.randomUUID(), page: PAGE, quote: state.quote?.status, messages: state.messages.slice(-40).map(({ role, text, sig }) => ({ role, text, sig })) }) });
       if (!res.ok) failed = res.status === 429 ? 'That’s a lot of messages in a short time. Give me a minute, then try again.' : 'I can’t answer right now.';
       else {
         const reader = res.body.pipeThrough(new TextDecoderStream()).getReader(); let buf = '';
@@ -328,7 +328,7 @@
   ui.novi.addEventListener('click', () => setOpen(true));
   ui.novi.addEventListener('pointerenter', () => { if (!state.open) avatar?.react('hover'); });
   $('.close').addEventListener('click', () => setOpen(false));
-  $('.reset').addEventListener('click', () => { busy?.abort(); busy = null; state.messages = []; state.quote = null; save(); render(); mood(); ui.input.focus({ preventScroll: true }); });
+  $('.reset').addEventListener('click', () => { busy?.abort(); busy = null; state.id = null; state.messages = []; state.quote = null; save(); render(); mood(); ui.input.focus({ preventScroll: true }); });
   ui.panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
   ui.form.addEventListener('submit', (e) => { e.preventDefault(); ask(ui.input.value); });
   ui.input.addEventListener('input', () => { grow(); if (!busy) mood(ui.input.value ? 'listening' : ''); });

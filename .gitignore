@@ -4,4 +4,5 @@ scripts/.mockup-tmp/
 scripts/.mockup-tmp-anova/
 .audit/
 assistant/.env
+assistant/data/
 assistant/node_modules/

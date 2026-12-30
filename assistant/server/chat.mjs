@@ -1,8 +1,9 @@
 import crypto from 'node:crypto';
 import OpenAI from 'openai';
 import { SYSTEM, TOOLS } from './prompt.mjs';
-import { search, format, pages } from './knowledge.mjs';
-import { buildQuote } from './quote.mjs';
+import { search as searchAll, format, pages, projects } from './knowledge.mjs';
+import { buildQuote, buildRequest } from './quote.mjs';
+import { addInbox, isHiddenProject, isRemovedArticle, saveConversation } from './store.mjs';
 import { dashFilter, plainDashes } from './dashes.mjs';
 
 const MODEL = process.env.ASSISTANT_MODEL || 'gpt-6.2-sol';
@@ -29,15 +30,26 @@ export function parseBody(body) {
   if (history.at(-1)?.role !== 'user') throw new BadRequest('last message must be from the visitor');
   const page = pages.find((p) => p.url === body.page);
   const quote = ['sent', 'failed'].includes(body.quote) ? body.quote : null;
-  return { history, page, quote };
+  const id = /^[0-9a-f-]{36}$/.test(body.id) ? body.id : null;
+  return { history, page, quote, id };
 }
+
+// Projects and articles the admin has hidden must not come up in conversation either.
+const hiddenUrl = (url) => {
+  const p = /project=(\d+)$/.exec(url), a = /\/blog\/([a-z0-9-]+)\.html$/.exec(url);
+  return p ? isHiddenProject(p[1]) : a ? isRemovedArticle(a[1]) : false;
+};
+const search = async (...args) => (await searchAll(...args)).filter((r) => !hiddenUrl(r.chunk.url));
+const hiddenNames = () => [...projects.filter((p) => hiddenUrl(p.url)).map((p) => p.name), ...pages.filter((p) => p.kind === 'article' && hiddenUrl(p.url)).map((p) => p.title)];
 
 async function context({ history, page, quote }) {
   const asked = history.filter((m) => m.role === 'user').map((m) => m.content);
   let hits = await search(asked.at(-1), { client });
   // Short follow-ups ("how does it work?") need the previous question to be searchable.
   if (hits.length < 3 && asked.length > 1) hits = await search(`${asked.at(-1)} ${asked.at(-2)}`, { client });
+  const hidden = hiddenNames();
   return [
+    hidden.length ? `These are no longer on the website. Do not mention, recommend or link to them: ${hidden.join('; ')}.` : '',
     page ? `The visitor is on this page: ${page.title} (${page.url}).` : '',
     quote === 'sent' ? 'The quote request from this conversation was emailed to the team successfully. Do not submit it again unless the visitor asks for changes or a new one.' : '',
     quote === 'failed' ? 'The page could not email the quote request. The visitor can press "Try again" on it, or email isstudio.reg@gmail.com.' : '',
@@ -55,7 +67,7 @@ export async function reply(request, emit, signal) {
   // Nothing is stored by OpenAI (store: false), so each step replays the whole input.
   const input = [...history, { role: 'developer', content: await context(request) }];
 
-  let full = '', quote = null;
+  let full = '', quote = null, saved = false;
   const say = (t) => { full += t; emit('text', { t }); };
 
   for (let step = 0; step < MAX_STEPS; step++) {
@@ -98,6 +110,9 @@ export async function reply(request, emit, signal) {
         for (const key of PROSE) if (typeof args[key] === 'string') args[key] = plainDashes(args[key]);
         const built = buildQuote(args, visitorText);
         if (built.fields) { quote = built.fields; output = 'Handed to the page.'; } else output = `Not submitted. ${built.error}`;
+      } else if (call.name === 'save_request' && args) {
+        const built = saved ? { error: 'Already saved in this reply.' } : buildRequest(args, visitorText);
+        if (built.fields) { addInbox(built.kind, built.fields, request.id); saved = true; output = 'Saved for the team.'; } else output = `Not saved. ${built.error}`;
       } else output = 'Invalid tool call.';
       input.push({ type: 'function_call_output', call_id: call.call_id, output });
     }
@@ -105,6 +120,10 @@ export async function reply(request, emit, signal) {
   }
 
   if (!full.trim()) say(quote ? 'Sending this to the team now.' : 'Sorry, I lost the signal there. Could you ask that again?');
+  try {
+    if (quote) addInbox('quote', Object.fromEntries(Object.entries(quote).filter(([k]) => !k.startsWith('_') && k !== 'Source')), request.id);
+    saveConversation(request.id, request.page?.url, [...history.map((m) => ({ role: m.role, text: m.content })), { role: 'assistant', text: full }]);
+  } catch (err) { console.error('Could not save the conversation:', err?.code ?? err?.name); } // the visitor still gets the answer
   if (quote) emit('quote', { fields: quote });
   emit('done', { text: full, sig: sign(full) });
 }

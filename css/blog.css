@@ -159,3 +159,10 @@ tr:last-child td { border-bottom: 0; }
 }
 :focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* articles written or edited on admin.html */
+.post-body > h2 { margin-top: 40px; }
+.post-body > h2:first-child { margin-top: 0; }
+.post-body > h3, .post-body > h4 { margin: 28px 0 10px; }
+.post-body img { max-width: 100%; height: auto; }
+.post-body blockquote { margin: 0 0 16px; padding: 4px 0 4px 20px; border-left: 4px solid var(--accent); font-size: 1.15rem; }

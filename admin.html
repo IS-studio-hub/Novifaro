@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin | Novifaro</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="same-origin" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="Assets/brand/novifaro-circle.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/blog.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin">
+  <main class="login" id="login" hidden>
+    <form id="loginForm">
+      <img src="Assets/brand/novifaro-circle.png" alt="" width="64" height="64" />
+      <h1>Admin</h1>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required />
+      <button class="b b--main" type="submit">Log in</button>
+      <p class="error" id="loginError" role="alert"></p>
+      <a href="About.html">Back to the website</a>
+    </form>
+  </main>
+
+  <div id="panel" hidden>
+    <header class="bar">
+      <a class="brand" href="index.html"><img src="Assets/brand/novifaro-circle.png" alt="" width="36" height="36" /><span>Novifaro admin</span></a>
+      <button class="b" type="button" id="logout">Log out</button>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Admin sections">
+      <button role="tab" id="tab-projects" aria-controls="projects">Projects</button>
+      <button role="tab" id="tab-articles" aria-controls="articles">Articles</button>
+      <button role="tab" id="tab-quotes" aria-controls="quotes">Quotes<b class="count" hidden></b></button>
+      <button role="tab" id="tab-requests" aria-controls="requests">Orders &amp; requests<b class="count" hidden></b></button>
+      <button role="tab" id="tab-chats" aria-controls="chats">Conversations</button>
+    </div>
+    <main>
+      <section id="projects" role="tabpanel" aria-labelledby="tab-projects" hidden></section>
+      <section id="articles" role="tabpanel" aria-labelledby="tab-articles" hidden></section>
+      <section id="quotes" role="tabpanel" aria-labelledby="tab-quotes" hidden></section>
+      <section id="requests" role="tabpanel" aria-labelledby="tab-requests" hidden></section>
+      <section id="chats" role="tabpanel" aria-labelledby="tab-chats" hidden></section>
+    </main>
+  </div>
+
+  <dialog id="ask"><form method="dialog"><h2></h2><p></p><div class="row"><button class="b" value="no">Cancel</button><button class="b b--main" value="yes"></button></div></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <noscript>The admin page needs JavaScript.</noscript>
+  <script src="js/site-updates.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

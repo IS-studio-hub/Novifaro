@@ -957,6 +957,7 @@
     <div>[Y].<b id="my">0</b>px</div>
   </div>
 
+  <script src="js/site-updates.js"></script>
   <script>
     // Page load animations
     (function() {
@@ -1683,12 +1684,13 @@
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
-            setupInfiniteScroll();
+            // Hidden projects are taken out first, so the carousel measures the right items.
+            window.siteUpdates.ready.then(setupInfiniteScroll);
           }, 100);
         });
       } else {
         setTimeout(() => {
-          setupInfiniteScroll();
+          window.siteUpdates.ready.then(setupInfiniteScroll);
         }, 100);
       }
 

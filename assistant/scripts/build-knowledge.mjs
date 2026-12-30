@@ -71,7 +71,7 @@ for (const [file, kind] of [['index.html', 'home'], ['About.html', 'about'], ['w
 }
 
 // 3. Articles, including one per project. "Studio build" notes come from here.
-const articles = fs.readdirSync(path.join(ROOT, 'blog')).filter((f) => f.endsWith('.html')).sort();
+const articles = fs.readdirSync(path.join(ROOT, 'blog')).filter((f) => f.endsWith('.html') && f !== 'article.html').sort();
 const unofficial = new Set(), articleFor = {};
 for (const f of articles) {
   const html = read(`blog/${f}`); const doc = parse(html); const url = `${SITE}blog/${f}`; const title = titleOf(doc);

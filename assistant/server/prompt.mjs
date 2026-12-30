@@ -35,6 +35,9 @@ Gather this through normal conversation, one or two questions at a time, and ski
 Get at least the project, the goal, some sense of scope, a name and an email. Don't stretch it out: if the visitor is brief or in a hurry, work with what they give you.
 Then recap it in a few short lines and ask if you should send it to the team. After they agree, call submit_quote_request. Write a one-sentence lead-in before the call, such as "Sending this to the team now." The page then sends the email and shows the visitor whether it went through, so don't say it was sent. Use only details the visitor gave; write "Not discussed" for the rest.
 
+# Orders, meetings, callbacks and other requests
+When a visitor wants something from the team that is not a quote (to place an order, book a meeting, get a call back, get help with existing work, or leave a message), collect what they need, their name, and an email or phone number. Recap it in a line and ask if you should pass it on. After they agree, call save_request. Only say it was passed to the team if the tool answers "Saved for the team." You can't confirm orders, times or prices; the team does that when they reply. If someone is asking what a project would cost, use the quote request instead.
+
 # Style
 - Reply in the visitor's language.
 - Write the way a friendly person at the studio would type in a chat: plain everyday words, contractions, and a direct answer first. React to what they actually said, then help. Vary how you open and close, and let some replies be a single line.
@@ -99,6 +102,25 @@ export const TOOLS = [
         estimated_scope: { type: 'string', description: 'Size of the work as discussed: pages, features, phases. No prices or durations of your own.' },
         timeline_and_budget: { type: 'string', description: 'Only what the visitor stated' },
         additional_information: { type: 'string', description: 'Anything else useful to the team, including articles or projects they liked' },
+      },
+    },
+  },
+  {
+    type: 'function',
+    name: 'save_request',
+    description: 'Save an order, meeting, callback, support or other request for the Novifaro team. Not for quotes. Call it once per request, only after the visitor agrees.',
+    strict: true,
+    parameters: {
+      type: 'object', additionalProperties: false,
+      required: ['kind', 'name', 'email', 'phone', 'company', 'details', 'preferred_time'],
+      properties: {
+        kind: { type: 'string', enum: ['order', 'meeting', 'callback', 'support', 'other'] },
+        name: { type: 'string' },
+        email: { type: 'string', description: 'Exactly as the visitor typed it, or "Not provided"' },
+        phone: { type: 'string', description: 'Exactly as the visitor typed it, or "Not provided"' },
+        company: { type: 'string', description: '"Not provided" if they did not say' },
+        details: { type: 'string', description: 'What they want, in clear prose, using only what they said' },
+        preferred_time: { type: 'string', description: 'When they want it, or "Not discussed"' },
       },
     },
   },

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Article | Novifaro</title>
+  <meta name="description" content="An article from the Novifaro blog." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="color-scheme" content="light" />
+  <meta name="google-site-verification" content="3iUAZ43h8-pOzgmQ-HK7p0uWsD6VTcYikCwKxovH-KE" />
+  <link rel="canonical" href="https://novifaro.ca/blog/article.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Novifaro" />
+  <meta property="og:title" content="Article | Novifaro" />
+  <meta property="og:description" content="An article from the Novifaro blog." />
+  <meta property="og:url" content="https://novifaro.ca/blog/article.html" />
+  <meta property="og:image" content="https://novifaro.ca/Assets/brand/novifaro-square.png" />
+  <meta property="og:locale" content="en_CA" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Article | Novifaro" />
+  <meta name="twitter:description" content="An article from the Novifaro blog." />
+  <meta name="twitter:image" content="https://novifaro.ca/Assets/brand/novifaro-square.png" />
+  <link rel="icon" href="../Assets/brand/novifaro-circle.png" type="image/png" />
+  <link rel="alternate" type="application/rss+xml" title="Novifaro Blog" href="https://novifaro.ca/blog/feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/blog.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://novifaro.ca/blog/article.html"
+}
+  </script>
+  <script defer src="https://lytico-production.up.railway.app/lytico.js" data-site="lt_isstudio_is05"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Novifaro home">
+      <img src="../Assets/brand/novifaro-circle.png" alt="" width="40" height="40" />
+      <span>NOVIFARO</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+    </button>
+    <div class="nav-wrap">
+      <nav class="pills" id="primary-nav" aria-label="Primary">
+        <a class="pill" href="../work.html"><i class="dot" aria-hidden="true"></i> Website</a>
+        <a class="pill" href="../About.html"><i class="dot" aria-hidden="true"></i> Our House</a>
+        <a class="pill is-active" href="../blog.html" aria-current="page"><i class="dot" aria-hidden="true"></i> Blog</a>
+        <a class="pill" href="../contact.html"><i class="dot" aria-hidden="true"></i> Let's Talk</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <article class="post">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span>Article</span></nav>
+      <h1>Opening the article</h1>
+      <p class="lede">One moment.</p>
+      <aside class="cta"><h2>Want help growing your business online?</h2><p>Novifaro is a Toronto digital growth agency. We combine digital marketing and SEO, website design and development, and AI systems to bring you more qualified leads and measurable results.</p><a class="btn" href="../contact.html">&gt;_START_A_PROJECT</a></aside>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p><strong>Novifaro</strong> is a Toronto digital growth agency: digital marketing, SEO, web design and development, and AI systems.</p>
+    <p><a href="../contact.html">Start a project</a> · <a href="mailto:isstudio.reg@gmail.com">isstudio.reg@gmail.com</a> · <a href="tel:+16139226604">+1 613 922 6604</a></p>
+    <p>© 2026 Novifaro · Toronto, Ontario, Canada</p>
+  </footer>
+  <script>
+  (function () {
+    var header = document.querySelector('.site-header');
+    var toggle = header && header.querySelector('.nav-toggle');
+    if (!toggle) return;
+    var mql = window.matchMedia('(max-width: 600px)');
+    function setOpen(open) {
+      header.classList.toggle('is-nav-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    toggle.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!header.classList.contains('is-nav-open')); });
+    header.querySelectorAll('.pill').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    document.addEventListener('click', function (e) { if (!header.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    mql.addEventListener('change', function () { setOpen(false); });
+  })();
+  </script>
+  <script defer src="../js/site-updates.js"></script>
+  <script defer src="../js/novi.js"></script>
+</body>
+</html>

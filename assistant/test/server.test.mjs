@@ -1,8 +1,12 @@
 // Offline checks of the parts that guard the endpoint and the quote email.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 process.env.OPENAI_API_KEY ||= 'test';
 process.env.LIMIT_PER_MINUTE = '2';
+process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'novi-test-'));
 const { server } = await import('../server/index.mjs');
 const { parseBody } = await import('../server/chat.mjs');
 const { buildQuote } = await import('../server/quote.mjs');

@@ -1,6 +1,7 @@
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import OpenAI from 'openai';
+import { handle as handleAdmin } from './admin.mjs';
 import { BadRequest, parseBody, reply } from './chat.mjs';
 
 const PORT = Number(process.env.PORT || 8787);
@@ -25,9 +26,9 @@ export function limited(ip) {
 // Railway's edge sets X-Real-IP; it is only trusted when TRUST_PROXY is on.
 const ipOf = (req) => (process.env.TRUST_PROXY === '1' && req.headers['x-real-ip']) || req.socket.remoteAddress || 'unknown';
 
-async function readJson(req) {
+async function readJson(req, max = MAX_BODY) {
   let size = 0; const parts = [];
-  for await (const part of req) { size += part.length; if (size > MAX_BODY) throw new BadRequest('too large'); parts.push(part); }
+  for await (const part of req) { size += part.length; if (size > max) throw new BadRequest('too large'); parts.push(part); }
   try { return JSON.parse(Buffer.concat(parts).toString('utf8')); } catch { throw new BadRequest('invalid JSON'); }
 }
 
@@ -38,13 +39,23 @@ export const server = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   if (allowed(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-    res.setHeader('Access-Control-Allow-Methods', 'POST');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
     res.setHeader('Access-Control-Max-Age', '86400');
   }
   const { pathname } = new URL(req.url, 'http://x');
   if (pathname === '/health') return json(200, { ok: true });
   if (req.method === 'OPTIONS') { res.writeHead(allowed(origin) ? 204 : 403); return res.end(); }
+  if (pathname !== '/api/chat') {
+    if (req.method !== 'GET' && !allowed(origin)) return json(403, { error: 'forbidden' });
+    try {
+      if (await handleAdmin(req, res, { pathname, json, readJson, ip: ipOf(req) })) return;
+    } catch (err) {
+      if (err instanceof BadRequest) return json(400, { error: err.message === 'too large' ? 'That file is too large.' : 'bad_request' });
+      console.error('Admin request failed:', err?.name, err?.message);
+      return json(500, { error: 'The server could not save that. Please try again.' });
+    }
+  }
   if (pathname !== '/api/chat' || req.method !== 'POST') return json(404, { error: 'not_found' });
   if (!allowed(origin)) return json(403, { error: 'forbidden' });
 

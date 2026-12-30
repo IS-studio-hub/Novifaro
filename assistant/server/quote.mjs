@@ -35,3 +35,20 @@ export function buildQuote(input, visitorText) {
     },
   };
 }
+
+const KINDS = TOOLS.find((t) => t.name === 'save_request').parameters.properties.kind.enum;
+const digits = (v) => String(v).replace(/\D/g, '');
+
+/** Checks a non-quote request. Returns { kind, fields } or { error } for the model to act on. */
+export function buildRequest(input, visitorText) {
+  if (!KINDS.includes(input?.kind)) return { error: 'Unknown kind of request.' };
+  const given = (v, max) => { const t = tidy(v, max); return /^not (provided|discussed)\.?$/i.test(t) ? '' : t; };
+  const name = given(input.name, 120), email = given(input.email, 200), phone = given(input.phone, 60), details = given(input.details);
+  if (!name) return { error: 'The visitor has not given a name. Ask for it.' };
+  if (!email && !phone) return { error: 'Ask for an email address or phone number so the team can reply.' };
+  // Contact details must come from the visitor, never from the model.
+  if (email && (!EMAIL.test(email) || !visitorText.toLowerCase().includes(email.toLowerCase()))) return { error: 'The visitor has not typed that email address, or it is not valid. Ask for it.' };
+  if (phone && (digits(phone).length < 7 || !digits(visitorText).includes(digits(phone)))) return { error: 'The visitor has not typed that phone number, or it is not valid. Ask for it.' };
+  if (details.length < 5) return { error: 'Ask what they need.' };
+  return { kind: input.kind, fields: { name, email, phone, company: given(input.company, 160), Details: details, 'Preferred time': given(input.preferred_time, 200) } };
+}
